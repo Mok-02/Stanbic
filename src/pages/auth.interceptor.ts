@@ -30,39 +30,27 @@ implements HttpInterceptor {
     request: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-
-    const token =sessionStorage.getItem('token');
-const cloned = request.clone({
-  setHeaders: {
-    Authorization: `Bearer ${token}`
-  }
-});
+    const token = sessionStorage.getItem('token');
     let modifiedRequest = request;
 
- if (token &&!request.url.includes('/auth/signin')) 
-  {
-  modifiedRequest =request.clone({setHeaders: {
-        Authorization:
-          `Bearer ${token}`
-      }
-    });
-
-
-
+    if (token && !request.url.includes('/auth/signin')) {
+      modifiedRequest = request.clone({
+        setHeaders: {
+          Authorization: `Bearer ${token}`
+        }
+      });
     }
 
-    return next
-      .handle(modifiedRequest)
-      .pipe(
-        catchError(
-          (error: HttpErrorResponse) => {
-            if (error.status === 401) {
-              sessionStorage.removeItem('token');
-              this.router.navigate(['/']);
-            }
-            return throwError(() => error);
-          }
-        )
-      );
+    return next.handle(modifiedRequest).pipe(
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 401) {
+          sessionStorage.removeItem('token');
+          // Do not force the app back to login on every 401.
+          // Let the component handle the error and show feedback.
+        }
+
+        return throwError(() => error);
+      })
+    );
   }
 }

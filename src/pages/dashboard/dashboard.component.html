@@ -1,78 +1,63 @@
-<mat-toolbar color="primary">
-  <span class="app-title">My Todo List</span>
+<mat-toolbar color="primary" class="dashboard-header">
+  <span class="app-title">
+    <mat-icon class="logo-icon">account_balance</mat-icon> Apex Retail Banking
+  </span>
+
   <span class="spacer"></span>
 
-  <div *ngIf="userDetails" class="profile-section">
-    <span class="username">{{ userDetails.username }}</span>
-
-    <img src="https://api.imgbb.com/" alt="Profile" class="profile-image" [matMenuTriggerFor]="profileMenu">
+  <div class="profile-section" *ngIf="userDetails">
+    <span class="username">Welcome, {{ userDetails.username }}</span>
+    <button mat-icon-button [matMenuTriggerFor]="profileMenu" class="profile-btn">
+      <mat-icon>account_circle</mat-icon>
+    </button>
     
     <mat-menu #profileMenu="matMenu">
-      <button mat-menu-item (click)="goToSettings()">
-        <mat-icon>settings</mat-icon>
-        Settings
-      </button>
+      <div class="menu-info-header">
+        <p class="menu-acc-label">Account Number</p>
+        <p class="menu-acc-val">{{ userDetails.account }}</p>
+      </div>
+      <mat-divider></mat-divider>
       <button mat-menu-item (click)="logout()">
         <mat-icon>logout</mat-icon>
-        Logout
-      </button>
-      <button mat-menu-item (click)="home()">
-        <mat-icon>home</mat-icon>
-        Home
+        <span>Sign Out</span>
       </button>
     </mat-menu>
   </div>
 </mat-toolbar>
 
-<div id="home-page">
-  <div class="top-buttons">
-    <button mat-raised-button color="accent" (click)="goToBranchPage()">Fetch Branch Details</button>
-    <button mat-raised-button color="primary" class="add-btn" (click)="addUser()">
-      <mat-icon>add</mat-icon>Add Task
-    </button>
+<div class="dashboard-container">
+  <header class="welcome-banner">
+    <h1>Financial Services Dashboard</h1>
+    <p>Select an option below to calculate loan scenarios or submit a digital application instantly.</p>
+  </header>
+
+  <div class="services-grid">
+    
+    <mat-card class="feature-card animate-card" (click)="navigateTo('emi-calculator')">
+      <div class="card-icon-wrap calc-theme">
+        <mat-icon>calculate</mat-icon>
+      </div>
+      <mat-card-content>
+        <h2>EMI Calculator</h2>
+        <p>Estimate monthly installments, adjust interest rates, and preview complete repayment breakups dynamically before choosing a product.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-stroked-button color="primary" class="full-width-btn">Open Calculator</button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card animate-card" (click)="navigateTo('loan-application')">
+      <div class="card-icon-wrap loan-theme">
+        <mat-icon>assignment</mat-icon>
+      </div>
+      <mat-card-content>
+        <h2>Loan Application</h2>
+        <p>Submit a fast, completely digital request for corporate, personal, or home asset funding with minimal documentation tracks.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-flat-button color="primary" class="full-width-btn">Apply Now</button>
+      </mat-card-actions>
+    </mat-card>
+
   </div>
-  
-  <form [formGroup]="userForm">
-    <div formArrayName="users">
-      <ng-container *ngFor="let user of users.controls; let i = index">
-        <mat-card class="user-card" [formGroupName]="i">
-
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Task Name</mat-label>
-            <input matInput formControlName="name" [readonly]="editIndex !== i">
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Priority</mat-label>
-            <!-- FIXED: Changed from [disabled] to standard HTML attr.disabled to prevent reactive form directive clash -->
-            <mat-select formControlName="priority" [attr.disabled]="editIndex !== i ? true : null">
-              <mat-option value="High">High</mat-option>
-              <mat-option value="Medium">Medium</mat-option>
-              <mat-option value="Low">Low</mat-option>
-            </mat-select>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Days</mat-label>
-            <input matInput type="number" formControlName="age" [readonly]="editIndex !== i">
-          </mat-form-field>
-
-          <div class="actions">
-            <button *ngIf="editIndex !== i" mat-mini-fab color="accent" (click)="editUser(i)">
-              <mat-icon>edit</mat-icon>
-            </button>
-
-            <button *ngIf="editIndex === i" mat-mini-fab color="primary" (click)="saveUser()">
-              <mat-icon>save</mat-icon>
-            </button>
-
-            <button mat-mini-fab color="warn" (click)="deleteUser(i)">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
-
-        </mat-card>
-      </ng-container>
-    </div>
-  </form>
 </div>

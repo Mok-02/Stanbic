@@ -5,6 +5,9 @@ export const environment = {
   apiBaseUrl:
     'https://192.168.0.29:8766',
 
+  apiKeyHeader: 'X-API-KEY',
+  apiKeyValue: '',
+
   auth: {
 
     signin:'/auth/signin',

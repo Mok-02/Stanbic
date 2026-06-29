@@ -1,437 +1,283 @@
-<div class="page-header">
-  <h2>Loan Origination</h2>
-  <p>Complete the loan application process</p>
-</div>
+<div class="app-shell-container">
+  
+  <header class="bank-top-nav">
+    <span class="brand-title">Rumango <strong>ICUST Bank</strong></span>
+  </header>
 
-<div class="loan-summary-card">
-  <div class="summary-header">
-<h2>Loan Overview</h2>
-    <mat-icon>account_balance</mat-icon>
-  </div>
+  <main class="application-frame">
+    
+    <section class="banner-area">
+      <div class="banner-left">
+        <h1>Business Loan</h1>
+        <p>"Get your Loan account in just 11 steps"</p>
+      </div>
+      <div class="banner-right">
+        <span class="ref-badge">Ref Number: <strong>1541544654666</strong></span>
+      </div>
+    </section>
 
-  <div class="summary-values">
-    <div class="metric">
-      <label>Loan Amount</label>
-      <h2>{{emiData?.principal}}</h2>
-    </div>
-
-    <div class="metric">
-      <label>Monthly EMI</label>
-      <h2>{{emiData?.monthlyPayment}}</h2>
-    </div>
-
-    <div class="metric">
-      <label>Total Repayment</label>
-      <h2>{{emiData?.totalRepaymentAmount}}</h2>
-    </div>
-  </div>
-</div>
-
-<mat-accordion multi="true">
-
-  <mat-expansion-panel [expanded]="true" [hideToggle]="false">
-    <mat-expansion-panel-header>
-      <mat-panel-title class="panel-title">
-        <span>Loan Details</span>
-        <mat-icon *ngIf="loanCompleted" class="success-icon">check_circle</mat-icon>
-      </mat-panel-title>
-    </mat-expansion-panel-header>
-
-    <form [formGroup]="loanForm">
-      <div class="section-title">Loan Information</div>
-
-      <div class="loan-info-grid">
-        <div><label>Loan Amount Requested</label><h3>{{emiData?.principal}}</h3></div>
-        <div><label>Interest Payable</label><h3>{{emiData?.totalInterest}}</h3></div>
-        <div><label>Tenure</label><h3>{{emiData?.numberOfMonths}} Months</h3></div>
-        <div><label>Total Principal Amount</label><h3>{{emiData?.principal}}</h3></div>
-        <div><label>EMI Amount</label><h3>{{emiData?.monthlyPayment}}</h3></div>
-        <div><label>Total Payable Amount</label><h3>{{emiData?.totalRepaymentAmount}}</h3></div>
+    <div class="progress-stepper-row">
+      <div [ngClass]="getStepClass(1)">
+        <mat-icon class="status-icon">check_circle</mat-icon>
+        <div class="step-meta">
+          <span>Verify Mobile Number</span>
+          <small>Stage 1</small>
+        </div>
       </div>
 
-      <div class="section-title">Loan Purpose</div>
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Purpose Of Loan</mat-label>
-        <mat-select formControlName="purposeOfLoan">
-          <mat-option *ngFor="let item of purposeOfLoanList" [value]="item.id">{{item.values}}</mat-option>
-        </mat-select>
-      </mat-form-field>
-
-      <div class="section-title">Credit Facility Details</div>
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Repayment Frequency</mat-label>
-        <mat-select formControlName="repaymentFrequency">
-          <mat-option *ngFor="let item of repaymentFrequencyList" [value]="item.id">{{item.values}}</mat-option>
-        </mat-select>
-      </mat-form-field>
-
-      <div class="radio-section">
-        <label>Do you have collateral to offer?</label>
-        <mat-radio-group formControlName="collateral">
-          <mat-radio-button value="YES">Yes</mat-radio-button>
-          <mat-radio-button value="NO">No</mat-radio-button>
-        </mat-radio-group>
+      <div [ngClass]="getStepClass(2)">
+        <div class="half-circle-icon blueprint-color"></div>
+        <div class="step-meta">
+          <span>Loan Details</span>
+          <small>Stage 2</small>
+        </div>
       </div>
 
-      <div class="radio-section">
-        <label>Do you have current credit facility with us or any other financial institution?</label>
-        <mat-radio-group formControlName="creditFacility">
-          <mat-radio-button value="YES">Yes</mat-radio-button>
-          <mat-radio-button value="NO">No</mat-radio-button>
-        </mat-radio-group>
+      <div [ngClass]="getStepClass(3)">
+        <div class="dot-circle-icon"></div>
+        <div class="step-meta">
+          <span>Document Upload</span>
+          <small>Stage 3</small>
+        </div>
       </div>
 
-      <div class="button-section">
-        <button mat-stroked-button color="primary">Back</button>
-        <button mat-raised-button color="primary" (click)="goToBusinessDetails()">Next</button>
+      <div [ngClass]="getStepClass(4)">
+        <div class="dot-circle-icon"></div>
+        <div class="step-meta">
+          <span>Business Details</span>
+          <small>Stage 4</small>
+        </div>
       </div>
-    </form>
-  </mat-expansion-panel>
 
+      <div [ngClass]="getStepClass(5)">
+        <div class="dot-circle-icon"></div>
+        <div class="step-meta">
+          <span>Director's Document Upload</span>
+          <small>Stage 5</small>
+        </div>
+      </div>
 
+      <div [ngClass]="getStepClass(6)">
+        <div class="dot-circle-icon"></div>
+        <div class="step-meta">
+          <span>Director Details</span>
+          <small>Stage 6</small>
+        </div>
+      </div>
 
+      <div [ngClass]="getStepClass(7)">
+        <div class="dot-circle-icon"></div>
+        <div class="step-meta">
+          <span>Terms And Conditions</span>
+          <small>Stage 7</small>
+        </div>
+      </div>
 
-  <mat-expansion-panel
-    [disabled]="!loanCompleted"
-    [expanded]="loanCompleted && !documentCompleted"
-    [hideToggle]="false">
+      <div [ngClass]="getStepClass(8)">
+        <div class="dot-circle-icon"></div>
+        <div class="step-meta">
+          <span>Summary</span>
+          <small>Stage 8</small>
+        </div>
+      </div>
 
-    <mat-expansion-panel-header>
-      <mat-panel-title class="panel-title">
-        <span>Document Upload</span>
-        <mat-icon *ngIf="documentCompleted" class="success-icon">check_circle</mat-icon>
-      </mat-panel-title>
-    </mat-expansion-panel-header>
-
-    <!-- Loading checklist -->
-    <div *ngIf="checklistLoading" class="checklist-loading">
-      <mat-spinner diameter="32"></mat-spinner>
-      <span>Loading document checklist…</span>
+      <div [ngClass]="getStepClass(9)">
+        <div class="dot-circle-icon"></div>
+        <div class="step-meta">
+          <span>Digital Signature</span>
+          <small>Stage 9</small>
+        </div>
+      </div>
     </div>
 
-    <!-- Checklist error -->
-    <div *ngIf="checklistError" class="error-msg">{{ checklistError }}</div>
+    <div class="accordion-stack">
 
-    <!-- Checklist table -->
-    <div *ngIf="!checklistLoading && !checklistError && checklistItems.length > 0">
+      <div class="accordion-header collapsed verified">
+        <mat-icon class="success-check">check_circle</mat-icon>
+        <span>Verify Mobile Number</span>
+      </div>
 
-      <div class="doc-upload-table">
-
-        <div class="doc-header">
-          <div class="doc-name">Document</div>
-          <div class="doc-badges">Required</div>
-          <div class="doc-file">File</div>
-          <div class="doc-action">Action</div>
-          <div class="doc-status">Status</div>
+      <div class="accordion-item" [class.open]="currentStage === 2">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Loan Details</span>
         </div>
 
-        <div
-          class="doc-row"
-          *ngFor="let item of checklistItems"
-          [class.uploaded-row]="item.uploaded">
-
-          <!-- Document name -->
-          <div class="doc-name">
-            <span>{{ item.document }}</span>
-            <div class="badge-row">
-              <span *ngIf="item.mandatoryForNxtStg" class="badge badge-required">Required</span>
-              <span *ngIf="item.mandatoryForApproval" class="badge badge-approval">For Approval</span>
+        <div class="accordion-content-body">
+          <form [formGroup]="loanForm">
+            
+            <h3 class="section-subheading">Loan Information</h3>
+            <div class="metrics-grid">
+              <div class="metric-block">
+                <label>Loan Amount Requested (GHS)*</label>
+                <p>{{ calculatedAmount | number:'1.0-0' }}</p>
+              </div>
+              <div class="metric-block">
+                <label>Interest Payable</label>
+                <p>{{ calculatedInterestPayable | number:'1.0-0' }}</p>
+              </div>
+              <div class="metric-block">
+                <label>Tenure</label>
+                <p>{{ calculatedTenure }}</p>
+              </div>
+              <div class="metric-block">
+                <label>Total Principal Amount</label>
+                <p>{{ calculatedPrincipal | number:'1.0-0' }}</p>
+              </div>
+              <div class="metric-block">
+                <label>EMI Amount</label>
+                <p>{{ calculatedEmi | number:'1.0-0' }}</p>
+              </div>
+              <div class="metric-block">
+                <label>Total Payable Amount</label>
+                <p>{{ calculatedTotalPayable | number:'1.0-0' }}</p>
+              </div>
             </div>
-          </div>
 
-          <!-- Required badge -->
-          <div class="doc-badges">
-            <mat-icon *ngIf="item.docRequired" class="required-icon" title="Mandatory">
-              star
-            </mat-icon>
-          </div>
+            <h3 class="section-subheading">Loan Purpose</h3>
+            <div class="input-control-row">
+              <div class="field-container input-half">
+                <label class="field-lbl">Purpose of Loan <span class="req">*</span></label>
+                <select class="custom-select-box" formControlName="purposeOfLoan">
+                  <option value="Business Expansion">Business Expansion</option>
+                  <option value="Working Capital">Working Capital</option>
+                  <option value="Asset Purchase">Asset Purchase</option>
+                </select>
+              </div>
+            </div>
 
-          <!-- File input -->
-          <div class="doc-file">
-            <input
-              type="file"
-              accept=".pdf,.jpg,.jpeg,.png"
-              [id]="'file-' + item.id"
-              (change)="onFileSelected($event, item)"
-              [disabled]="item.uploading || item.uploaded">
-            <label
-              [for]="'file-' + item.id"
-              class="file-label"
-              [class.disabled]="item.uploading || item.uploaded">
-              <mat-icon>attach_file</mat-icon>
-              {{ item.selectedFile ? item.selectedFile.name : 'Choose file' }}
-            </label>
-          </div>
+            <h3 class="section-subheading">Credit Facility Details</h3>
+            <div class="facility-info-prompt">
+              <label class="facility-lbl">Type of Credit Facility Required*</label>
+              <p class="facility-val">Line of Credit</p>
+            </div>
 
-          <!-- Upload button -->
-          <div class="doc-action">
-            <button
-              mat-stroked-button
-              color="primary"
-              (click)="uploadDocument(item)"
-              [disabled]="!item.selectedFile || item.uploading || item.uploaded">
-              <mat-spinner *ngIf="item.uploading" diameter="18"></mat-spinner>
-              <mat-icon *ngIf="!item.uploading">cloud_upload</mat-icon>
-              {{ item.uploading ? 'Uploading…' : 'Upload' }}
-            </button>
-
-            <!-- Remove button (only for optional docs added by user) -->
-            <button
-              *ngIf="!item.docRequired"
-              mat-icon-button
-              color="warn"
-              (click)="removeDocument(item)"
-              title="Remove">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
-
-          <!-- Status column -->
-          <div class="doc-status">
-
-            <ng-container *ngIf="item.uploaded && !item.ocrRunning">
-              <mat-icon class="success-icon" *ngIf="!isIncorporationCertificate(item.document)">
-                check_circle
-              </mat-icon>
-              <ng-container *ngIf="isIncorporationCertificate(item.document)">
-                <div *ngIf="item.ocrDone" class="ocr-done">
-                  <mat-icon class="success-icon">check_circle</mat-icon>
-                  <span>OCR complete</span>
+            <div class="radio-choices-block">
+              <div class="choice-group">
+                <p class="choice-prompt">Do you have collateral to offer?</p>
+                <div class="radio-options-row">
+                  <label><input type="radio" value="Yes" formControlName="hasCollateral"> Yes</label>
+                  <label><input type="radio" value="No" formControlName="hasCollateral"> No</label>
                 </div>
-                <mat-icon class="success-icon" *ngIf="!item.ocrDone">check_circle</mat-icon>
-              </ng-container>
-            </ng-container>
+              </div>
 
-            <!-- OCR running -->
-            <div *ngIf="item.ocrRunning" class="ocr-status">
-              <mat-spinner diameter="18"></mat-spinner>
-              <span>Extracting data…</span>
+              <div class="choice-group">
+                <p class="choice-prompt">Do you have a current credit facility with us or any other financial institution?</p>
+                <div class="radio-options-row">
+                  <label><input type="radio" value="Yes" formControlName="hasExistingFacilities"> Yes</label>
+                  <label><input type="radio" value="No" formControlName="hasExistingFacilities"> No</label>
+                </div>
+              </div>
             </div>
-            <button *ngIf="item.uploaded" mat-icon-button color="primary" (click)="viewDocument(item)" title="View document">
-              <mat-icon>visibility</mat-icon>
-            </button>
 
-            <!-- Error -->
-            <span *ngIf="item.error" class="error-msg small">{{ item.error }}</span>
+            <div class="form-footer-actions">
+              <button class="action-btn-outline" type="button" (click)="goBack()">Back</button>
+              <button class="action-btn-flat" type="button" (click)="nextStep()">Next</button>
+            </div>
 
-          </div>
-
+          </form>
         </div>
-        <!-- end *ngFor -->
-
       </div>
-      <!-- end doc-upload-table -->
 
-      <!-- ── Optional Documents ─────────────────────────────────────────── -->
-      <div *ngIf="optionalItems.length > 0" class="optional-section">
-        <p class="section-title">Optional Documents</p>
-        <p class="optional-hint">Click "+" to include any of these documents in your application.</p>
-
-        <div class="optional-chips">
-          <div
-            class="optional-chip"
-            *ngFor="let item of optionalItems">
-            {{ item.document }}
-            <button mat-icon-button (click)="addOptionalDocument(item)" title="Add this document">
-              <mat-icon>add_circle_outline</mat-icon>
-            </button>
+      <div class="accordion-header collapsed"><div class="dot-circle-icon small"></div> Document Upload</div>
+      <div class="accordion-item" [class.open]="currentStage === 3">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Document Upload</span>
+        </div>
+        <div class="accordion-content-body">
+          <p>Upload copies of required documents such as ID, business registration, and financial statements.</p>
+          <div class="form-footer-actions">
+            <button class="action-btn-outline" type="button" (click)="currentStage = 2">Back</button>
+            <button class="action-btn-flat" type="button" (click)="goToNextStage()">Continue</button>
           </div>
         </div>
       </div>
 
-      <!-- ── Proceed button ─────────────────────────────────────────────── -->
-      <div class="button-section">
-        <button mat-stroked-button color="primary">Back</button>
-        <button
-          mat-raised-button
-          color="primary"
-          [disabled]="!allRequiredUploaded"
-          (click)="proceedFromDocuments()">
-          Next
-        </button>
+      <div class="accordion-item" [class.open]="currentStage === 4">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Business Details</span>
+        </div>
+        <div class="accordion-content-body">
+          <p>Provide your business information, company registration number, and contact details.</p>
+          <div class="form-footer-actions">
+            <button class="action-btn-outline" type="button" (click)="goToPreviousStage()">Back</button>
+            <button class="action-btn-flat" type="button" (click)="goToNextStage()">Continue</button>
+          </div>
+        </div>
       </div>
 
-    </div>
-    <!-- end checklist block -->
-
-    <!-- Edge case: checklist loaded but truly empty -->
-    <div *ngIf="!checklistLoading && !checklistError && checklistItems.length === 0 && optionalItems.length === 0 && originationId">
-      <p>No documents required for this stage.</p>
-      <div class="button-section">
-        <button mat-raised-button color="primary" (click)="proceedFromDocuments()">Next</button>
-      </div>
-    </div>
-
-  </mat-expansion-panel>
-
-
-
-
-  <mat-expansion-panel
-    [disabled]="!documentCompleted"
-    [expanded]="documentCompleted && !businessCompleted"
-    [hideToggle]="false">
-
-    <mat-expansion-panel-header>
-      <mat-panel-title class="panel-title">
-        <span>Business Details</span>
-        <mat-icon *ngIf="businessCompleted" class="success-icon">check_circle</mat-icon>
-      </mat-panel-title>
-    </mat-expansion-panel-header>
-
-    <form [formGroup]="businessForm">
-      <div class="section-title">Company Information</div>
-      <div class="form-grid">
-        <mat-form-field appearance="outline">
-          <mat-label>Company Name</mat-label>
-          <input matInput formControlName="companyName">
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Company Type</mat-label>
-          <mat-select formControlName="companyType">
-            <mat-option *ngFor="let item of companyTypeList" [value]="item.id">{{item.values}}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Nature Of Business</mat-label>
-          <mat-select formControlName="natureOfBusiness">
-            <mat-option *ngFor="let item of natureOfBusinessList" [value]="item.id">{{item.values}}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Industry Type</mat-label>
-          <mat-select formControlName="industryType">
-            <mat-option *ngFor="let item of industryTypeList" [value]="item.id">{{item.values}}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Segment</mat-label>
-          <mat-select formControlName="segment">
-            <mat-option *ngFor="let item of segmentList" [value]="item.id">{{item.values}}</mat-option>
-          </mat-select>
-        </mat-form-field>
+      <div class="accordion-item" [class.open]="currentStage === 5">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Director's Document Upload</span>
+        </div>
+        <div class="accordion-content-body">
+          <p>Upload director identity documents and proof of address for authorized signatories.</p>
+          <div class="form-footer-actions">
+            <button class="action-btn-outline" type="button" (click)="goToPreviousStage()">Back</button>
+            <button class="action-btn-flat" type="button" (click)="goToNextStage()">Continue</button>
+          </div>
+        </div>
       </div>
 
-      <div class="section-title">Applicant Information</div>
-      <div class="form-grid">
-        <mat-form-field appearance="outline">
-          <mat-label>Applicant Name</mat-label>
-          <input matInput formControlName="applicantName">
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Designation</mat-label>
-          <mat-select formControlName="designation">
-            <mat-option *ngFor="let item of designationList" [value]="item.id">{{item.values}}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Mobile Number</mat-label>
-          <input matInput formControlName="mobileNumber">
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Email</mat-label>
-          <input matInput formControlName="email">
-        </mat-form-field>
+      <div class="accordion-item" [class.open]="currentStage === 6">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Director Details</span>
+        </div>
+        <div class="accordion-content-body">
+          <p>Enter director contact details and employment information for compliance review.</p>
+          <div class="form-footer-actions">
+            <button class="action-btn-outline" type="button" (click)="goToPreviousStage()">Back</button>
+            <button class="action-btn-flat" type="button" (click)="goToNextStage()">Continue</button>
+          </div>
+        </div>
       </div>
 
-      <div class="section-title">Address Information</div>
-      <div class="form-grid">
-        <mat-form-field appearance="outline">
-          <mat-label>Business Address</mat-label>
-          <input matInput formControlName="businessAddress">
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>City</mat-label>
-          <input matInput formControlName="city">
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Country</mat-label>
-          <mat-select formControlName="country">
-            <mat-option *ngFor="let item of countryList" [value]="item.countryId">{{item.countryName}}</mat-option>
-          </mat-select>
-        </mat-form-field>
+      <div class="accordion-item" [class.open]="currentStage === 7">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Terms And Conditions</span>
+        </div>
+        <div class="accordion-content-body">
+          <p>Please review and accept the loan terms and conditions before continuing.</p>
+          <div class="form-footer-actions">
+            <button class="action-btn-outline" type="button" (click)="goToPreviousStage()">Back</button>
+            <button class="action-btn-flat" type="button" (click)="goToNextStage()">Continue</button>
+          </div>
+        </div>
       </div>
 
-      <div class="button-section">
-        <button mat-stroked-button color="primary">Back</button>
-        <button mat-raised-button color="primary" (click)="goToSummary()">Next</button>
-      </div>
-    </form>
-  </mat-expansion-panel>
-
-
-
-
-  <mat-expansion-panel
-    [disabled]="!businessCompleted"
-    [hideToggle]="false">
-
-    <mat-expansion-panel-header>
-      <mat-panel-title class="panel-title">
-        <span>Summary</span>
-        <mat-icon *ngIf="businessCompleted" class="success-icon">check_circle</mat-icon>
-      </mat-panel-title>
-    </mat-expansion-panel-header>
-
-    <div class="summary-section">
-
-      <div class="section-title">Loan Information</div>
-      <div class="summary-grid">
-        <div><label>Loan Amount</label><p>{{emiData?.principal}}</p></div>
-        <div><label>Interest Payable</label><p>{{emiData?.totalInterest}}</p></div>
-        <div><label>Tenure</label><p>{{emiData?.numberOfMonths}}</p></div>
-        <div><label>EMI Amount</label><p>{{emiData?.monthlyPayment}}</p></div>
-        <div><label>Total Payable Amount</label><p>{{emiData?.totalRepaymentAmount}}</p></div>
+      <div class="accordion-item" [class.open]="currentStage === 8">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Summary</span>
+        </div>
+        <div class="accordion-content-body">
+          <p>Review your application summary and verify all details are correct before signing.</p>
+          <div class="form-footer-actions">
+            <button class="action-btn-outline" type="button" (click)="goToPreviousStage()">Back</button>
+            <button class="action-btn-flat" type="button" (click)="goToNextStage()">Continue</button>
+          </div>
+        </div>
       </div>
 
-      <div class="section-title">Loan Details</div>
-      <div class="summary-grid">
-        <div><label>Purpose Of Loan</label><p>{{getPurposeOfLoan()}}</p></div>
-        <div><label>Repayment Frequency</label><p>{{getRepaymentFrequency()}}</p></div>
-        <div><label>Collateral</label><p>{{loanForm.value.collateral}}</p></div>
-        <div><label>Credit Facility</label><p>{{loanForm.value.creditFacility}}</p></div>
-      </div>
-
-      <div class="section-title">Business Details</div>
-      <div class="summary-grid">
-        <div><label>Company Name</label><p>{{businessForm.value.companyName}}</p></div>
-        <div><label>Company Type</label><p>{{getCompanyType()}}</p></div>
-        <div><label>Nature Of Business</label><p>{{getNatureOfBusiness()}}</p></div>
-        <div><label>Industry Type</label><p>{{getIndustryType()}}</p></div>
-        <div><label>Segment</label><p>{{getSegment()}}</p></div>
-        <div><label>Applicant Name</label><p>{{businessForm.value.applicantName}}</p></div>
-        <div><label>Designation</label><p>{{businessForm.value.designation}}</p></div>
-        <div><label>Mobile Number</label><p>{{businessForm.value.mobileNumber}}</p></div>
-        <div><label>Email</label><p>{{businessForm.value.email}}</p></div>
-        <div><label>Business Address</label><p>{{businessForm.value.businessAddress}}</p></div>
-        <div><label>City</label><p>{{businessForm.value.city}}</p></div>
-        <div><label>Country</label><p>{{getCountry()}}</p></div>
-      </div>
-
-      <div class="section-title">Documents Uploaded</div>
-      <div class="summary-grid">
-        <div
-          *ngFor="let item of checklistItems"
-          class="doc-summary-item">
-          <label>{{ item.document }}</label>
-          <p>
-            <mat-icon class="success-icon small">check_circle</mat-icon>
-            {{ item.selectedFile?.name || 'Uploaded' }}
-            <span *ngIf="item.ocrDone" class="ocr-badge">OCR ✓</span>
-          </p>
+      <div class="accordion-item" [class.open]="currentStage === 9">
+        <div class="accordion-header active-header">
+          <div class="half-circle-icon active-inner-color"></div>
+          <span>Digital Signature</span>
+        </div>
+        <div class="accordion-content-body">
+          <p>Complete your application by providing a digital signature or e-signature approval.</p>
+          <div class="form-footer-actions">
+            <button class="action-btn-outline" type="button" (click)="goToPreviousStage()">Back</button>
+            <button class="action-btn-flat" type="button" (click)="goBack()">Finish</button>
+          </div>
         </div>
       </div>
 
     </div>
-  </mat-expansion-panel>
-
-</mat-accordion>
+  </main>
+</div>

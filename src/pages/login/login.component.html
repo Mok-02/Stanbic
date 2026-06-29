@@ -1,7 +1,5 @@
-<!-- src/app/pages/login/login.component.html -->
 <div class="bank-wrap">
 
-  <!-- Left decorative panel -->
   <div class="bank-left">
     <div class="bank-left-text">
       <h2>Get<br>Everything<br>You Want</h2>
@@ -9,36 +7,32 @@
     </div>
   </div>
 
-  <!-- Right form panel -->
   <div class="bank-right">
 
-    <!-- STEP 1: Account Number -->
     <ng-container *ngIf="currentStep === 1">
       <p class="step-heading">Enter your Account number to get started.</p>
 
-      <form [formGroup]="loginForm" (ngSubmit)="requestOtp()">
-        <div class="field-wrap">
-          <label class="field-label">
-            Account No <span class="required">*</span>
-          </label>
-          <input
-            class="bank-input"
-            type="text"
-            formControlName="accountNumber"
-            placeholder=" " />
-          <span class="field-error"
-            *ngIf="loginForm.get('accountNumber')?.invalid &&
-                   loginForm.get('accountNumber')?.touched">
-            Account number is required.
-          </span>
-        </div>
+      <div class="field-wrap">
+        <label class="field-label">
+          Account No <span class="required">*</span>
+        </label>
+        <input
+          class="bank-input"
+          type="text"
+          name="accountNumber"
+          [(ngModel)]="accountNumber"
+          placeholder="Enter account number" />
+      </div>
 
-        <p class="field-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <p class="field-error" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-        <button class="btn-primary" type="submit" [disabled]="isLoading">
-          {{ isLoading ? 'Sending OTP…' : 'Continue' }}
-        </button>
-      </form>
+      <button 
+        class="btn-primary" 
+        type="button" 
+        [disabled]="isLoading || !accountNumber" 
+        (click)="requestOtp()">
+        {{ isLoading ? 'Sending OTP…' : 'Continue' }}
+      </button>
 
       <div class="promo-card">
         <div class="promo-img-placeholder"></div>
@@ -49,45 +43,41 @@
       </div>
     </ng-container>
 
-    <!-- STEP 2: OTP -->
     <ng-container *ngIf="currentStep === 2">
-      <p class="step-heading">Enter your Account number to get started.</p>
+      <p class="step-heading">Verify the security access code.</p>
 
-      <form [formGroup]="loginForm" (ngSubmit)="verifyOtp()">
+      <div class="field-wrap">
+        <label class="field-label">Account No <span class="required">*</span></label>
+        <input class="bank-input" type="text" [value]="accountNumber" readonly />
+      </div>
 
-        <!-- Account number shown read-only -->
-        <div class="field-wrap">
-          <label class="field-label">Account No <span class="required">*</span></label>
-          <input class="bank-input" type="text" [value]="loginForm.get('accountNumber')?.value" readonly />
-        </div>
+      <div class="field-wrap">
+        <label class="field-label">Enter OTP <span class="required">*</span></label>
+        <input
+          class="bank-input otp-field"
+          type="password"
+          name="otpValue"
+          [(ngModel)]="otpValue"
+          maxlength="6"
+          placeholder="••••" />
+      </div>
 
-        <!-- OTP input -->
-        <div class="field-wrap">
-          <label class="field-label">Enter OTP</label>
-          <input
-            class="bank-input otp-field"
-            type="password"
-            formControlName="otp"
-            maxlength="6"
-            placeholder="••••" />
-          <span class="field-error"
-            *ngIf="loginForm.get('otp')?.invalid &&
-                   loginForm.get('otp')?.touched">
-            Please enter a valid OTP.
-          </span>
-        </div>
+      <p class="field-error" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-        <p class="field-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <button 
+        class="btn-primary" 
+        type="button" 
+        [disabled]="isLoading || !otpValue" 
+        (click)="verifyOtp()">
+        {{ isLoading ? 'Verifying…' : 'Submit' }}
+      </button>
 
-        <button class="btn-primary" type="submit" [disabled]="isLoading">
-          {{ isLoading ? 'Verifying…' : 'Submit' }}
-        </button>
-
-        <button class="btn-outline" type="button" (click)="backToAccount()">
-          Back
-        </button>
-
-      </form>
+      <button 
+        class="btn-outline" 
+        type="button" 
+        (click)="backToAccount()">
+        Back
+      </button>
 
       <div class="promo-card">
         <div class="promo-img-placeholder dark"></div>

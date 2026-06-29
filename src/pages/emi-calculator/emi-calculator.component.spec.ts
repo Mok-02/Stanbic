@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { EmiCalculatorComponent } from './emi-calculator.component';
-import { LoanService } from '../services/loan.service';
+import { LoanService } from 'src/pages/services/loan.service';
 import { Router } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 // Explicitly import testing utilities from vitest

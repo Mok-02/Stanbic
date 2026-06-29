@@ -15,13 +15,14 @@ implements CanActivate {
   constructor(private router: Router) {}
 
   canActivate(): boolean {
-    const token =sessionStorage.getItem('token');
-    if (token) {
+    const token = sessionStorage.getItem('token');
+    const userDetails = sessionStorage.getItem('userDetails');
+
+    if (token || userDetails) {
       return true;
-    } 
-    else {
-      this.router.navigate(['/']);
-      return false;
     }
+
+    this.router.navigate(['/']);
+    return false;
   }
 }

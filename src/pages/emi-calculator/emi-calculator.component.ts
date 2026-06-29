@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { LoanService } from '../services/loan.service';
+import { LoanService, LoanDataService } from '../services/loan.service';
 import {
   FormGroup,
   FormControl,
@@ -17,7 +17,8 @@ export class EmiCalculatorComponent {
 
   principalPercent = 0;
   interestPercent = 0;
-  emiResult:any;
+  emiResult: any;
+  errorMessage = '';
   emiForm = new FormGroup({
 
     principleAmount: new FormControl(
@@ -39,44 +40,87 @@ export class EmiCalculatorComponent {
 
   constructor(
     private loanService: LoanService,
+    private loanDataService: LoanDataService,
     private router: Router
   ) {}
   
   applyNow() {
-
-  this.router.navigate(['/loan-details']);
-
-}
+    this.router.navigate(['/loan-details']);
+  }
 
   calculateEmi() {
     const payload = {
-      principleAmount:this.emiForm.value.principleAmount,
+      principleAmount: this.emiForm.value.principleAmount,
       interestRate: 10.55,
       numberOfMonths: this.emiForm.value.numberOfMonths,
       firstRepaymentDate: this.emiForm.value.firstRepaymentDate
-
     };
 
     this.loanService.calculateEmi(payload).subscribe({
-      next:(response)=>{
-        console.log(response);
-        this.emiResult =response.data;
-        const total = response.data.totalRepaymentAmount;
-        this.principalPercent = Math.round((response.data.principal / total) * 100);
-        this.interestPercent = 100 - this.principalPercent;  
-         const emiData = { ...response.data,numberOfMonths:this.emiForm.value.numberOfMonths,interestRate: 10.55};
-          sessionStorage.setItem(
-    'emiData',
-    JSON.stringify(emiData)
-  );
-  
-},
-      error:(error)=>{
-        console.log(error);
+      next: (response) => {
+        const data = response?.data || response;
+        this.applyEmiResult(data);
+      },
+      error: (error) => {
+        console.warn('EMI API failed, using local fallback calculation', error);
+        this.errorMessage = 'Using preview EMI calculation because backend request failed.';
+        const fallback = this.calculateLocalEmi(
+          Number(this.emiForm.value.principleAmount),
+          10.55,
+          Number(this.emiForm.value.numberOfMonths)
+        );
+        this.applyEmiResult(fallback);
       }
-
     });
+  }
 
+  private applyEmiResult(data: any): void {
+    const emiData = {
+      principal: Number(data.principal ?? data.loanAmount ?? this.emiForm.value.principleAmount),
+      totalInterest: Number(data.totalInterest ?? data.interest ?? 0),
+      monthlyPayment: Number(data.monthlyPayment ?? data.emiAmount ?? 0),
+      totalRepaymentAmount: Number(data.totalRepaymentAmount ?? data.totalPayable ?? 0),
+      numberOfMonths: Number(this.emiForm.value.numberOfMonths),
+      interestRate: 10.55
+    };
+
+    this.emiResult = emiData;
+    const total = emiData.totalRepaymentAmount;
+    this.principalPercent = total ? Math.round((emiData.principal / total) * 100) : 0;
+    this.interestPercent = 100 - this.principalPercent;
+
+    sessionStorage.setItem('emiData', JSON.stringify(emiData));
+
+    this.loanDataService.setCalculationData({
+      loanAmount: emiData.principal,
+      interestRate: emiData.interestRate,
+      tenureYears: Number(this.emiForm.value.numberOfMonths) / 12,
+      emiAmount: emiData.monthlyPayment,
+      totalInterest: emiData.totalInterest,
+      totalPayable: emiData.totalRepaymentAmount
+    });
+  }
+
+  private calculateLocalEmi(principal: number, annualRate: number, numberOfMonths: number) {
+    const monthlyRate = (annualRate / 12) / 100;
+    let monthlyPayment = 0;
+
+    if (monthlyRate === 0) {
+      monthlyPayment = principal / numberOfMonths;
+    } else {
+      monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, numberOfMonths)) /
+        (Math.pow(1 + monthlyRate, numberOfMonths) - 1);
+    }
+
+    const totalPayable = monthlyPayment * numberOfMonths;
+    const totalInterest = totalPayable - principal;
+
+    return {
+      principal,
+      totalInterest: Math.round(totalInterest),
+      monthlyPayment: Math.round(monthlyPayment),
+      totalRepaymentAmount: Math.round(totalPayable)
+    };
   }
 
 }

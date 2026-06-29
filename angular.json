@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/try",
+            "outputPath": "dist/stanbic",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": [
@@ -72,10 +72,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "TRY:build:production"
+              "browserTarget": "Stanbic:build:production"
             },
             "development": {
-              "browserTarget": "TRY:build:development"
+              "browserTarget": "Stanbic:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -83,7 +83,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "TRY:build"
+            "browserTarget": "Stanbic:build"
           }
         },
         "test": {

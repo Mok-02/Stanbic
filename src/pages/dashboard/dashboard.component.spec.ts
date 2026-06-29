@@ -1,29 +1,23 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DashboardComponent } from './dashboard.component';
+// src/app/pages/dashboard/dashboard.component.spec.ts
+import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { ReactiveFormsModule } from '@angular/forms';
-// 1. Explicitly import testing utilities from vitest
 import { describe, beforeEach, it, expect, vi } from 'vitest';
+import { DashboardComponent } from './dashboard.component';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
   let fixture: ComponentFixture<DashboardComponent>;
-
-  // 2. Create type-safe Vitest mocks instead of Jasmine spies
+  
+  // Mock Router implementation
   const mockRouter = {
     navigate: vi.fn()
-  };
-  const mockHttpClient = {
-    get: vi.fn()
   };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardComponent, ReactiveFormsModule],
+      imports: [DashboardComponent],
       providers: [
-        { provide: Router, useValue: mockRouter },
-        { provide: HttpClient, useValue: mockHttpClient }
+        { provide: Router, useValue: mockRouter }
       ]
     }).compileComponents();
 
@@ -32,7 +26,12 @@ describe('DashboardComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should construct the dashboard component profile cleanly', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should invoke router execution matrices when target cards are accessed', () => {
+    component.navigateTo('emi-calculator');
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/emi-calculator']);
   });
 });

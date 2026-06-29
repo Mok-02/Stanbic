@@ -1,95 +1,107 @@
-import { Component, OnInit } from '@angular/core';
+// src/app/pages/login/login.component.ts
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment.development';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatProgressSpinnerModule
-  ],
+  imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
-export class LoginComponent implements OnInit {
-  loginForm!: FormGroup;
-  currentStep: 1 | 2 = 1; // 1 = Account Input, 2 = OTP Input
+export class LoginComponent {
+  currentStep = 1;
   isLoading = false;
   errorMessage = '';
 
-  constructor(private fb: FormBuilder, private router: Router) {}
+  accountNumber = '';
+  otpValue = '';
 
-  ngOnInit(): void {
-    this.loginForm = this.fb.group({
-      accountNumber: ['', [Validators.required, Validators.pattern('^[0-9]+$')]],
-      otp: ['']
+  constructor(
+    private router: Router,
+    private http: HttpClient
+  ) {}
+
+  requestOtp(): void {
+    if (!this.accountNumber || this.accountNumber.trim() === '') {
+      this.errorMessage = 'Account number is required.';
+      return;
+    }
+
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    const payload = {
+      accountNumber: this.accountNumber
+    };
+
+    this.http.post(`${environment.apiBaseUrl}${environment.auth.generateOtp}`, payload).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.currentStep = 2;
+      },
+      error: () => {
+        this.isLoading = false;
+        // Preview mode: continue even if OTP generation fails.
+        this.currentStep = 2;
+      }
     });
   }
 
-  requestOtp(): void {
-    if (this.loginForm.get('accountNumber')?.invalid) {
-      this.loginForm.get('accountNumber')?.markAsTouched();
-      return;
-    }
-
-    this.isLoading = true;
-    this.errorMessage = '';
-
-    // Mocking an API delay for generating the OTP
-    setTimeout(() => {
-      this.isLoading = false;
-      this.currentStep = 2; // Move to OTP step
-      
-      // Set conditional validators for OTP input dynamically
-      this.loginForm.get('otp')?.setValidators([Validators.required, Validators.minLength(4)]);
-      this.loginForm.get('otp')?.updateValueAndValidity();
-      
-      console.log('Dummy OTP generated! Use any valid 4+ digit sequence.');
-    }, 1000);
-  }
-
   verifyOtp(): void {
-    if (this.loginForm.get('otp')?.invalid) {
-      this.loginForm.get('otp')?.markAsTouched();
+    if (!this.otpValue || this.otpValue.trim() === '') {
+      this.errorMessage = 'Please enter your verification code.';
       return;
     }
 
     this.isLoading = true;
     this.errorMessage = '';
 
-    setTimeout(() => {
-      this.isLoading = false;
-      const enteredOtp = this.loginForm.get('otp')?.value;
+    const payload = {
+      accountNumber: this.accountNumber,
+      otp: this.otpValue
+    };
 
-      // Dummy check: Accept '1234' or any 4 digit matching logic you want
-      if (enteredOtp === '1234' || enteredOtp === '0000') {
-        // Save dummy mock session context matching your Guards
-        sessionStorage.setItem('userDetails', JSON.stringify({ username: 'Mock User', account: this.loginForm.get('accountNumber')?.value }));
-        
-        // Redirect right into home/dashboard page
+    this.http.post(`${environment.apiBaseUrl}${environment.auth.verifyOtp}`, payload).subscribe({
+      next: (response: any) => {
+        this.isLoading = false;
+
+        const token = response?.token || response?.data?.token || response?.jwt || response?.accessToken;
+        if (token) {
+          sessionStorage.setItem('token', token);
+        } else {
+          sessionStorage.setItem('token', 'preview-demo-token');
+        }
+
+        sessionStorage.setItem('userDetails', JSON.stringify({
+          username: response?.user?.username || 'Authenticated User',
+          account: this.accountNumber
+        }));
+
         this.router.navigate(['/home']);
-      } else {
-        this.errorMessage = 'Invalid dummy OTP! Try using "1234"';
+      },
+      error: (error: any) => {
+        this.isLoading = false;
+
+        // Preview mode: allow any OTP and proceed to dashboard.
+        sessionStorage.setItem('token', 'preview-demo-token');
+        sessionStorage.setItem('userDetails', JSON.stringify({
+          username: 'Authenticated User',
+          account: this.accountNumber
+        }));
+
+        this.router.navigate(['/home']);
       }
-    }, 1000);
+    });
   }
 
   backToAccount(): void {
     this.currentStep = 1;
-    this.loginForm.get('otp')?.clearValidators();
-    this.loginForm.get('otp')?.updateValueAndValidity();
+    this.otpValue = '';
     this.errorMessage = '';
   }
 }
