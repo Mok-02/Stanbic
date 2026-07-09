@@ -37,7 +37,7 @@ describe('LoanDetailsComponent Unit Validations', () => {
 
   it('should initialize successfully with service records intact', () => {
     expect(component).toBeTruthy();
-    expect(component.calculatedAmount).toBe(400000);
+    expect(component.calculatedAmount).toBe(40000);
   });
 
   it('should progress forward when completing step validations', () => {

@@ -1,0 +1,62 @@
+<div class="bank-wrap">
+  <div class="bank-left">
+    <div class="bank-left-text">
+      <h2>Welcome<br>Back</h2>
+      <p>Sign in with your username and password to continue.</p>
+    </div>
+  </div>
+
+  <div class="bank-right">
+    <ng-container *ngIf="!showOtpStep">
+      <p class="step-heading">Sign in</p>
+
+      <div class="field-wrap">
+        <label class="field-label">Username <span class="required">*</span></label>
+        <input class="bank-input" type="text" name="username" [(ngModel)]="username" placeholder="Enter username" />
+      </div>
+
+      <div class="field-wrap">
+        <label class="field-label">Password <span class="required">*</span></label>
+        <input class="bank-input" type="password" name="password" [(ngModel)]="password" placeholder="Enter password" />
+      </div>
+
+      <p class="field-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button class="btn-primary" type="button" [disabled]="isLoading" (click)="signIn()">
+        {{ isLoading ? 'Signing in…' : 'Sign In' }}
+      </button>
+
+      <button class="btn-outline" type="button" (click)="goToOtpLogin()">
+        Use OTP login
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="showOtpStep">
+      <p class="step-heading">Verify your access code</p>
+
+      <div class="field-wrap">
+        <label class="field-label">Account No <span class="required">*</span></label>
+        <input class="bank-input" type="text" name="accountNumber" [(ngModel)]="accountNumber" placeholder="Enter account number" />
+      </div>
+
+      <div class="field-wrap">
+        <label class="field-label">Enter OTP <span class="required">*</span></label>
+        <input class="bank-input" type="password" name="otpValue" [(ngModel)]="otpValue" maxlength="6" placeholder="••••••" />
+      </div>
+
+      <p class="field-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button class="btn-primary" type="button" [disabled]="isLoading" (click)="requestOtp()">
+        {{ isLoading ? 'Sending OTP…' : 'Send OTP' }}
+      </button>
+
+      <button class="btn-primary" type="button" [disabled]="isLoading" (click)="verifyOtp()">
+        {{ isLoading ? 'Verifying…' : 'Verify' }}
+      </button>
+
+      <button class="btn-outline" type="button" (click)="backToSignIn()">
+        Back
+      </button>
+    </ng-container>
+  </div>
+</div>

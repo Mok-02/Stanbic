@@ -5,10 +5,12 @@ import {
   HttpEvent,
   HttpErrorResponse
 } from '@angular/common/http';
+import { environment } from 'src/environments/environment.development';
 
 import { Injectable } from '@angular/core';
 
 import { Router } from '@angular/router';
+import { AuthStorageService } from './auth-storage.service';
 
 import {
   Observable,
@@ -23,28 +25,35 @@ export class AuthInterceptor
 implements HttpInterceptor {
 
   constructor(
-    private router: Router
+    private router: Router,
+    private authStorage: AuthStorageService
   ) {}
 
   intercept(
     request: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const token = sessionStorage.getItem('token');
+    const authorizationHeader = this.authStorage.getAuthorizationHeader();
     let modifiedRequest = request;
 
-    if (token && !request.url.includes('/auth/signin')) {
-      modifiedRequest = request.clone({
-        setHeaders: {
-          Authorization: `Bearer ${token}`
-        }
-      });
+    const headers: Record<string, string> = {};
+
+    if (environment.apiKeyHeader && environment.apiKeyValue) {
+      headers[environment.apiKeyHeader] = environment.apiKeyValue;
+    }
+
+    if (authorizationHeader && !request.url.includes('/auth/signin') && !request.url.includes('/auth/generateOtp') && !request.url.includes('/auth/verifyOtp')) {
+      headers['Authorization'] = authorizationHeader;
+    }
+
+    if (Object.keys(headers).length > 0) {
+      modifiedRequest = request.clone({ setHeaders: headers });
     }
 
     return next.handle(modifiedRequest).pipe(
       catchError((error: HttpErrorResponse) => {
         if (error.status === 401) {
-          sessionStorage.removeItem('token');
+          this.authStorage.clearAuth();
           // Do not force the app back to login on every 401.
           // Let the component handle the error and show feedback.
         }

@@ -3,8 +3,9 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from 'src/environments/environment.development';
+import { AuthStorageService } from '../auth-storage.service';
 
 @Component({
   selector: 'app-login',
@@ -23,8 +24,32 @@ export class LoginComponent {
 
   constructor(
     private router: Router,
-    private http: HttpClient
+    private http: HttpClient,
+    private authStorage: AuthStorageService
   ) {}
+
+  private buildAuthHeaders(): HttpHeaders {
+    let headers = new HttpHeaders();
+
+    if (environment.apiKeyHeader && environment.apiKeyValue) {
+      headers = headers.set(environment.apiKeyHeader, environment.apiKeyValue);
+    }
+
+    return headers;
+  }
+
+  private handleAuthFallback(message: string): void {
+    if (!environment.production && environment.enableMockAuth) {
+      this.authStorage.setAuth('preview-demo-token', 'Bearer', 3600, {
+        username: 'Authenticated User',
+        account: this.accountNumber
+      });
+      this.router.navigate(['/home']);
+      return;
+    }
+
+    this.errorMessage = message;
+  }
 
   requestOtp(): void {
     if (!this.accountNumber || this.accountNumber.trim() === '') {
@@ -39,15 +64,23 @@ export class LoginComponent {
       accountNumber: this.accountNumber
     };
 
-    this.http.post(`${environment.apiBaseUrl}${environment.auth.generateOtp}`, payload).subscribe({
+    this.http.post(`${environment.apiBaseUrl}${environment.auth.generateOtp}`, payload, {
+      headers: this.buildAuthHeaders()
+    }).subscribe({
       next: () => {
         this.isLoading = false;
         this.currentStep = 2;
       },
-      error: () => {
+      error: (error: any) => {
         this.isLoading = false;
-        // Preview mode: continue even if OTP generation fails.
+        const status = error?.status;
+        const message = error?.error?.message || error?.message || 'Unable to reach the authentication service.';
+        this.errorMessage = status ? `Authentication failed (${status}): ${message}` : message;
         this.currentStep = 2;
+
+        if (!environment.production && [0, 408, 500, 502, 503, 504].includes(status)) {
+          this.handleAuthFallback('Authentication service timed out. Continuing in demo mode.');
+        }
       }
     });
   }
@@ -66,35 +99,36 @@ export class LoginComponent {
       otp: this.otpValue
     };
 
-    this.http.post(`${environment.apiBaseUrl}${environment.auth.verifyOtp}`, payload).subscribe({
+    this.http.post(`${environment.apiBaseUrl}${environment.auth.verifyOtp}`, payload, {
+      headers: this.buildAuthHeaders()
+    }).subscribe({
       next: (response: any) => {
         this.isLoading = false;
 
         const token = response?.token || response?.data?.token || response?.jwt || response?.accessToken;
         if (token) {
-          sessionStorage.setItem('token', token);
+          this.authStorage.setAuth(token, response?.tokenType, response?.validityInSecs, {
+            username: response?.user?.username || 'Authenticated User',
+            account: this.accountNumber
+          });
         } else {
-          sessionStorage.setItem('token', 'preview-demo-token');
+          this.authStorage.setAuth('preview-demo-token', 'Bearer', 3600, {
+            username: response?.user?.username || 'Authenticated User',
+            account: this.accountNumber
+          });
         }
-
-        sessionStorage.setItem('userDetails', JSON.stringify({
-          username: response?.user?.username || 'Authenticated User',
-          account: this.accountNumber
-        }));
 
         this.router.navigate(['/home']);
       },
       error: (error: any) => {
         this.isLoading = false;
+        const status = error?.status;
+        const message = error?.error?.message || error?.message || 'Unable to verify the OTP.';
+        this.errorMessage = status ? `Verification failed (${status}): ${message}` : message;
 
-        // Preview mode: allow any OTP and proceed to dashboard.
-        sessionStorage.setItem('token', 'preview-demo-token');
-        sessionStorage.setItem('userDetails', JSON.stringify({
-          username: 'Authenticated User',
-          account: this.accountNumber
-        }));
-
-        this.router.navigate(['/home']);
+        if (!environment.production && [0, 408, 500, 502, 503, 504].includes(status)) {
+          this.handleAuthFallback('OTP verification timed out. Continuing in demo mode.');
+        }
       }
     });
   }

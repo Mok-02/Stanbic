@@ -1,0 +1,371 @@
+﻿.kyc-app {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #111827;
+  font-family: Roboto, sans-serif;
+}
+
+.kyc-header {
+  background: #1e3a6a;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.kyc-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.kyc-body {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 2rem auto;
+  gap: 1.5rem;
+  padding: 0 1rem 2rem;
+}
+
+.kyc-sidebar,
+.kyc-main {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.kyc-sidebar {
+  flex: 1 1 260px;
+  min-width: 260px;
+  padding: 1.5rem;
+}
+
+.kyc-main {
+  flex: 2 1 660px;
+  min-width: 320px;
+  padding: 2rem;
+}
+
+.sidebar-title-group,
+.kyc-main h1,
+.kyc-main p {
+  margin: 0;
+}
+
+.sidebar-title-group {
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.section-subtitle {
+  margin-top: 0.35rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.progress-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #d1fae5;
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.progress-circle {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-circle svg {
+  width: 100%;
+  height: 100%;
+}
+
+.progress-label {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #047857;
+}
+
+.progress-info h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.progress-info p {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: #16a34a;
+}
+
+.step-list {
+  display: grid;
+  gap: 1rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.step-list::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 0.9rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: #e5e7eb;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: flex-start;
+  position: relative;
+}
+
+.step-item::before {
+  content: '';
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 9999px;
+  border: 2px solid #e5e7eb;
+  background: #ffffff;
+  margin-top: 0.1rem;
+}
+
+.step-item.complete::before {
+  border-color: #10b981;
+  background: #10b981;
+}
+
+.step-item.current::before {
+  border-color: #1e3a6a;
+  background: #ffffff;
+}
+
+.step-icon {
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.step-icon.empty {
+  border: 1px solid #d1d5db;
+  color: #9ca3af;
+}
+
+.step-item.complete .step-icon {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.step-item.current .step-icon {
+  border: 1px solid #1e3a6a;
+  color: #1e3a6a;
+}
+
+.step-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.step-description {
+  font-size: 0.83rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.kyc-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.main-subtitle {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.tab-bar {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab-button {
+  background: transparent;
+  border: none;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.tab-button.active {
+  color: #0f172a;
+  border-bottom: 2px solid #06b6d4;
+  font-weight: 700;
+}
+
+.section-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #4b5563;
+  margin-bottom: 1rem;
+}
+
+/* Fix structural wrapper sizing inside dynamic step blocks */
+.kyc-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.25rem !important;
+  width: 100% !important;
+}
+
+.section-heading, 
+.button-group {
+  grid-column: span 2 / span 2 !important;
+}
+
+@media (max-width: 640px) {
+  .kyc-form {
+    grid-template-columns: 1fr !important;
+  }
+  .section-heading, 
+  .button-group {
+    grid-column: span 1 / span 1 !important;
+  }
+}
+
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 1rem;
+  background: #f9fafb;
+}
+
+.form-field label {
+  font-size: 0.78rem;
+  color: #4b5563;
+  font-weight: 700;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  font-size: 0.95rem;
+  color: #111827;
+  padding: 0.85rem 0.95rem;
+  outline: none;
+}
+
+.field-input::placeholder {
+  color: #9ca3af;
+}
+
+.field-select {
+  appearance: none;
+}
+
+.field-group-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dial-code {
+  width: 7rem;
+}
+
+.link-button {
+  background: transparent;
+  border: none;
+  color: #0f7280;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.button {
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 1.4rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.button-secondary {
+  background: transparent;
+  border-color: #1e3a6a;
+  color: #1e3a6a;
+}
+
+.button-primary {
+  background: #1e3a6a;
+  color: #ffffff;
+  border-color: #1e3a6a;
+}
+
+.button-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .kyc-body {
+    flex-direction: column;
+  }
+
+  .kyc-main {
+    padding: 1.5rem;
+  }
+}

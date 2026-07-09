@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { AuthStorageService } from './auth-storage.service';
 
 import {
   CanActivate,
@@ -12,10 +13,13 @@ import {
 export class AuthGuard
 implements CanActivate {
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private authStorage: AuthStorageService
+  ) {}
 
   canActivate(): boolean {
-    const token = sessionStorage.getItem('token');
+    const token = this.authStorage.getToken();
     const userDetails = sessionStorage.getItem('userDetails');
 
     if (token || userDetails) {

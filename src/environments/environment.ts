@@ -1,30 +1,26 @@
 export const environment = {
   production: false,
 
-  apiBaseUrl:
-    'https://192.168.0.29:8766',
+  apiBaseUrl: 'https://192.168.0.29:8766',
+  enableMockAuth: true,
 
   apiKeyHeader: 'X-API-KEY',
   apiKeyValue: '',
 
   auth: {
+    signin: '/auth/signin',
+    generateOtp: '/auth/generateOtp',
+    verifyOtp: '/auth/verifyOtp',
 
-    signin:
-      '/auth/signin',
+    signinApiKeyHeader: 'X-API-KEY',
+    signinApiKeyValue: '',
 
-    generateOtp:
-      '/auth/generateOtp',
-
-    verifyOtp:
-      '/auth/verifyOtp'
-
+    tokenStorageKey: 'stanbic_access_token',
+    tokenHeader: 'Authorization',
+    tokenPrefix: 'Bearer'
   },
+
   loan: {
-
-  calculateEmi:
-    '/loan/calculateEmi'
-
-}
-
-
+    calculateEmi: '/loan/calculateEmi'
+  }
 };

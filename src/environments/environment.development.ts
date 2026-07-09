@@ -2,8 +2,8 @@ export const environment = {
 
   production: false,
 
-  apiBaseUrl:
-    'https://192.168.0.29:8766',
+  apiBaseUrl: 'https://192.168.0.29:8766',
+  enableMockAuth: true,
 
   apiKeyHeader: 'X-API-KEY',
   apiKeyValue: '',

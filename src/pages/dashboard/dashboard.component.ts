@@ -19,8 +19,9 @@ import { MatDividerModule } from '@angular/material/divider';
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
-    MatDividerModule
-  ],
+    MatDividerModule,
+    
+],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
@@ -30,12 +31,10 @@ export class DashboardComponent implements OnInit {
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    // Retrieve mock session data saved during login sequence
     const sessionUser = sessionStorage.getItem('userDetails');
     if (sessionUser) {
       this.userDetails = JSON.parse(sessionUser);
     } else {
-      // Fallback defaults if page is refreshed directly
       this.userDetails = { username: 'Valued Customer', account: '102948573' };
     }
   }
