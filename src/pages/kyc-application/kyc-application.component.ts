@@ -11,13 +11,15 @@ import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angula
 })
 export class KycApplicationComponent implements OnInit {
   kycForm!: FormGroup;
-  activeTab: 'basic' | 'address' = 'basic';
+  
+  // Track the absolute workflow step: 1 = Basic, 2 = Address, 3 = Review, 4 = Done
+  currentStep: number = 1; 
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     this.kycForm = this.fb.group({
-      // Basic Info Panel Inputs
+      // Step 1: Basic Info
       title: ['Mr', Validators.required],
       firstName: ['', Validators.required],
       middleName: [''], 
@@ -32,30 +34,33 @@ export class KycApplicationComponent implements OnInit {
       mobileNumber: ['', [Validators.required, Validators.pattern(/^[0-9]+$/)]],
       email: ['', [Validators.required, Validators.email]],
 
-      // Address Panel Inputs
+      // Step 2: Address
       residentialAddress: ['', Validators.required],
       city: ['', Validators.required],
       zipCode: ['', Validators.required]
     });
   }
 
-  switchTab(tab: 'basic' | 'address'): void {
-    this.activeTab = tab;
+  // Allow tab clicking only for steps 1 and 2
+  switchTab(tabIndex: number): void {
+    if (tabIndex <= 2) {
+      this.currentStep = tabIndex;
+    }
   }
 
-  // Calculate dynamic progress across all filled inputs
-  get formProgress(): number {
-    if (!this.kycForm) return 0;
-    const controls = this.kycForm.controls;
-    const totalFields = Object.keys(controls).length;
-    let validFields = 0;
-
-    for (const name in controls) {
-      if (controls[name].valid) {
-        validFields++;
-      }
+  // Go back one step
+  goBack(): void {
+    if (this.currentStep > 1) {
+      this.currentStep--;
     }
-    return Math.round((validFields / totalFields) * 100);
+  }
+
+  // Dynamic progress calculation based on your current step position
+  get formProgress(): number {
+    if (this.currentStep === 1) return 60;
+    if (this.currentStep === 2) return 80;
+    if (this.currentStep === 3) return 95;
+    return 100;
   }
 
   get dashOffset(): number {
@@ -63,13 +68,29 @@ export class KycApplicationComponent implements OnInit {
     return strokePerimeter - (this.formProgress / 100) * strokePerimeter;
   }
 
+  // Dynamic checks to see if current step fields are valid
+  isCurrentStepValid(): boolean {
+    if (this.currentStep === 1) {
+      // Check validation only for basic details fields
+      const step1Fields = ['title', 'firstName', 'lastName', 'dob', 'gender', 'idNumber', 'nationality', 'countryOfResidence', 'maritalStatus', 'mobileNumber', 'email'];
+      return step1Fields.every(field => this.kycForm.controls[field].valid);
+    }
+    if (this.currentStep === 2) {
+      // Check validation for address fields
+      return this.kycForm.controls['residentialAddress'].valid && 
+             this.kycForm.controls['city'].valid && 
+             this.kycForm.controls['zipCode'].valid;
+    }
+    return true;
+  }
+
   onSubmit(): void {
-    if (this.activeTab === 'basic') {
-      // Step 1 check completed, safely forward user to step 2 view
-      this.switchTab('address');
-    } else if (this.kycForm.valid) {
-      // Final submission payload processed here
-      console.log('Complete Form Data payload:', this.kycForm.value);
+    if (this.isCurrentStepValid()) {
+      if (this.currentStep < 4) {
+        this.currentStep++; // Advance to next phase
+      } else {
+        console.log('Final Application Submitted:', this.kycForm.value);
+      }
     }
   }
 }

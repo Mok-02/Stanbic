@@ -2,7 +2,7 @@
   <header class="kyc-header">
     <div class="brand">
       <span>||</span>
-      <span>Stambic Bank</span>
+      <span>SBM Bank</span>
     </div>
   </header>
 
@@ -46,24 +46,24 @@
           </div>
         </div>
 
-        <div class="step-item" [class.current]="activeTab === 'basic'" [class.complete]="activeTab !== 'basic'">
-          <div class="step-icon">{{ activeTab === 'basic' ? '●' : '✓' }}</div>
+        <div class="step-item" [class.current]="currentStep === 1 || currentStep === 2" [class.complete]="currentStep > 2">
+          <div class="step-icon">{{ currentStep > 2 ? '✓' : '●' }}</div>
           <div class="step-text">
             <div class="step-title">Your Details</div>
             <div class="step-description">Contact, Work, Preferences</div>
           </div>
         </div>
 
-        <div class="step-item" [class.current]="activeTab === 'address'">
-          <div class="step-icon" [class.empty]="activeTab !== 'address'">{{ activeTab === 'address' ? '●' : '' }}</div>
+        <div class="step-item" [class.current]="currentStep === 3" [class.complete]="currentStep > 3">
+          <div class="step-icon" [class.empty]="currentStep < 3">{{ currentStep === 3 ? '●' : (currentStep > 3 ? '✓' : '') }}</div>
           <div class="step-text">
             <div class="step-title">Review & Confirm</div>
             <div class="step-description">Agreement, Review</div>
           </div>
         </div>
 
-        <div class="step-item">
-          <div class="step-icon empty"></div>
+        <div class="step-item" [class.current]="currentStep === 4">
+          <div class="step-icon" [class.empty]="currentStep < 4">{{ currentStep === 4 ? '●' : '' }}</div>
           <div class="step-text">
             <div class="step-title">Done</div>
           </div>
@@ -72,17 +72,26 @@
     </aside>
 
     <main class="kyc-main">
-      <h1 class="main-title">Confirm your details</h1>
-      <p class="main-subtitle">We read these from your documents. Please review before continuing.</p>
+      
+      <h1 class="main-title">
+        <span *ngIf="currentStep <= 2">Confirm your details</span>
+        <span *ngIf="currentStep === 3">Review & Confirm</span>
+        <span *ngIf="currentStep === 4">Application Complete!</span>
+      </h1>
+      <p class="main-subtitle">
+        <span *ngIf="currentStep <= 2">We read these from your documents. Please review before continuing.</span>
+        <span *ngIf="currentStep === 3">Please double check your details before final submission.</span>
+        <span *ngIf="currentStep === 4">Thank you! Your submission is being processed.</span>
+      </p>
 
-      <div class="tab-bar">
-        <button type="button" class="tab-button" [class.active]="activeTab === 'basic'" (click)="switchTab('basic')">Basic Informations</button>
-        <button type="button" class="tab-button" [class.active]="activeTab === 'address'" (click)="switchTab('address')">Address</button>
+      <div class="tab-bar" *ngIf="currentStep <= 2">
+        <button type="button" class="tab-button" [class.active]="currentStep === 1" (click)="switchTab(1)">Basic Informations</button>
+        <button type="button" class="tab-button" [class.active]="currentStep === 2" (click)="switchTab(2)">Address</button>
       </div>
 
       <form [formGroup]="kycForm" (ngSubmit)="onSubmit()">
         
-        <div *ngIf="activeTab === 'basic'" class="kyc-form">
+        <div *ngIf="currentStep === 1" class="kyc-form">
           <h3 class="section-heading">Basic Informations</h3>
 
           <div class="form-field">
@@ -93,27 +102,22 @@
               <option value="Ms">Ms</option>
             </select>
           </div>
-
           <div class="form-field">
             <label>First Name *</label>
             <input type="text" formControlName="firstName" class="field-input" />
           </div>
-
           <div class="form-field">
             <label>Middle Name</label>
             <input type="text" formControlName="middleName" class="field-input" />
           </div>
-
           <div class="form-field">
             <label>Last Name *</label>
             <input type="text" formControlName="lastName" class="field-input" />
           </div>
-
           <div class="form-field">
             <label>Date of Birth *</label>
             <input type="text" placeholder="DD/MM/YYYY" formControlName="dob" class="field-input" />
           </div>
-
           <div class="form-field">
             <label>Gender *</label>
             <select formControlName="gender" class="field-select">
@@ -122,12 +126,10 @@
               <option value="Other">Other</option>
             </select>
           </div>
-
           <div class="form-field">
             <label>ID Number *</label>
             <input type="text" formControlName="idNumber" class="field-input" />
           </div>
-
           <div class="form-field">
             <label>Nationality *</label>
             <select formControlName="nationality" class="field-select">
@@ -136,12 +138,10 @@
               <option value="Other">Other</option>
             </select>
           </div>
-
           <div class="form-field">
             <label>Country of residence *</label>
             <input type="text" formControlName="countryOfResidence" class="field-input" />
           </div>
-
           <div class="form-field">
             <label>Marital status *</label>
             <select formControlName="maritalStatus" class="field-select">
@@ -149,7 +149,6 @@
               <option value="Married">Married</option>
             </select>
           </div>
-
           <div class="form-field field-group">
             <label>Mobile Number *</label>
             <div class="field-group-row">
@@ -160,7 +159,6 @@
               <input type="text" formControlName="mobileNumber" class="field-input" />
             </div>
           </div>
-
           <div class="form-field field-group">
             <label>Email *</label>
             <div class="field-group-row">
@@ -170,33 +168,43 @@
           </div>
         </div>
 
-        <div *ngIf="activeTab === 'address'" class="kyc-form">
+        <div *ngIf="currentStep === 2" class="kyc-form">
           <h3 class="section-heading">Address Details</h3>
-          
           <div class="form-field">
             <label>Residential Address *</label>
             <input type="text" formControlName="residentialAddress" class="field-input" placeholder="Street, Building, Apartment No." />
           </div>
-          
           <div class="form-field">
             <label>City *</label>
             <input type="text" formControlName="city" class="field-input" placeholder="City" />
           </div>
-          
           <div class="form-field">
             <label>Postal Code / ZIP *</label>
             <input type="text" formControlName="zipCode" class="field-input" placeholder="ZIP Code" />
           </div>
         </div>
 
-        <div class="button-group">
-          <button type="button" class="button button-secondary" *ngIf="activeTab === 'address'" (click)="switchTab('basic')">Back</button>
+        <div *ngIf="currentStep === 3" class="kyc-form summary-screen">
+          <h3 class="section-heading">Review your submission</h3>
+          <div class="review-card">
+            <p><strong>Name:</strong> {{ kycForm.value.firstName }} {{ kycForm.value.lastName }}</p>
+            <p><strong>Email:</strong> {{ kycForm.value.email }}</p>
+            <p><strong>Phone:</strong> {{ kycForm.value.dialCode }} {{ kycForm.value.mobileNumber }}</p>
+            <p><strong>Address:</strong> {{ kycForm.value.residentialAddress }}, {{ kycForm.value.city }}</p>
+          </div>
+        </div>
+
+        <div *ngIf="currentStep === 4" class="success-screen">
+          <div class="success-icon">🎉</div>
+          <h2>Form Received!</h2>
+          <p>Your KYC details match and have been securely cataloged.</p>
+        </div>
+
+        <div class="button-group" *ngIf="currentStep < 4">
+          <button type="button" class="button button-secondary" *ngIf="currentStep > 1" (click)="goBack()">Back</button>
           <button type="button" class="button button-secondary">Save Draft</button>
-          
-          <button type="submit" 
-                  [disabled]="activeTab === 'basic' ? kycForm.controls['firstName'].invalid || kycForm.controls['lastName'].invalid : kycForm.invalid" 
-                  class="button button-primary">
-            {{ activeTab === 'basic' ? 'Continue' : 'Submit Application' }}
+          <button type="submit" [disabled]="!isCurrentStepValid()" class="button button-primary">
+            {{ currentStep === 3 ? 'Submit Application' : 'Continue' }}
           </button>
         </div>
 
